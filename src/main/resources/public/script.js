@@ -101,7 +101,7 @@ async function loadCategories() {
 
     const defaultOption = document.createElement("option");
     defaultOption.value = "";
-    defaultOption.textContent = "Choose a category";
+    defaultOption.textContent = "Choose a genre";
     categorySelect.appendChild(defaultOption);
 
     categoriesData.forEach(category => {
@@ -110,7 +110,7 @@ async function loadCategories() {
         option.textContent = category.name;
 
         categorySelect.appendChild(option);
-    });
+    })
 }
 
 // Loads shelves and fills the list and both drop-downs
@@ -287,7 +287,7 @@ function displayBooks(books) {
         const category = document.createElement("p");
         const bookCategory = categoriesData.find(c => c.id === book.categoryId);
 
-        category.textContent = "Category: " +
+        category.textContent = "Genre: " +
             (bookCategory ? bookCategory.name : "Unknown");
 
         const status = document.createElement("p");

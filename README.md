@@ -139,13 +139,3 @@ Tests use the settings in `src/test/resources/application-test.properties`:
 ```powershell
 .\gradlew.bat test
 ```
-
-## Screenshots
-
-### Books
-
-![Books page](screenshots/books.png)
-
-### Movies
-
-![Movies page](screenshots/movies.png)

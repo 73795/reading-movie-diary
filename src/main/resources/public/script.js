@@ -483,6 +483,28 @@ document.getElementById("showAllButton").addEventListener("click", function() {
     loadBooks();
 });
 
+document.getElementById("genreForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = document.getElementById("genreName").value.trim();
+
+    const response = await fetch("/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name })
+    });
+
+    if (!response.ok) {
+        showMessage("Could not add the genre. It may already exist.", true);
+        return;
+    }
+
+    const saved = await response.json();
+    form.reset();
+    await loadCategories();
+    categorySelect.value = saved.id;
+    showMessage("Genre added successfully!");
+});
 
 // Loads data when the page opens
 async function initializePage() {

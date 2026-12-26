@@ -7,4 +7,6 @@ import io.micronaut.data.repository.CrudRepository;
 
 @JdbcRepository(dialect = Dialect.POSTGRES)
 public interface CategoryRepository extends CrudRepository<Category, Long> {
+    boolean existsByName(String name);
+
 }

@@ -27,7 +27,10 @@
                 <input type="number" id="year" placeholder="Year" min="1888" max="2100">
                 <input type="text" id="genre" placeholder="Genre">
                 <input type="number" id="rating" placeholder="Rating 1-10" min="1" max="10">
+                <input type="url" id="posterUrl" placeholder="Poster image link" maxlength="1000">
+                <textarea id="notes" placeholder="My notes" maxlength="1000" rows="3"></textarea>
                 <label class="check"><input type="checkbox" id="watched"> Watched</label>
+                <label class="check"><input type="checkbox" id="favorite"> Favorite</label>
                 <button type="submit" id="submitButton">Add Movie</button>
                 <button type="button" id="cancelButton" class="plain-button" hidden>Cancel</button>
             </form>
@@ -41,6 +44,7 @@
                 <option value="all">All movies</option>
                 <option value="watched">Watched</option>
                 <option value="unwatched">Not watched</option>
+                <option value="favorite">Favorites</option>
             </select>
             <select id="sort">
                 <option value="default">Sort: added order</option>
@@ -49,7 +53,7 @@
             </select>
         </div>
 
-        <p id="stats"></p>
+        <div id="stats" class="stats"></div>
         <p id="message"></p>
 
         <div id="moviesList"></div>

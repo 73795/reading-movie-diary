@@ -46,7 +46,7 @@ h2 {
     margin-bottom: 12px;
 }
 
-input, select, button {
+input, select, textarea, button {
     font: inherit;
     font-size: 14px;
     padding: 8px 10px;
@@ -54,11 +54,11 @@ input, select, button {
     border-radius: 3px;
 }
 
-input, select {
+input, select, textarea {
     background: white;
 }
 
-aside input, aside select, aside button {
+aside input, aside select, aside textarea, aside button {
     width: 100%;
     margin-bottom: 8px;
 }
@@ -215,4 +215,51 @@ aside .check input {
 #stats {
     margin-top: 14px;
     color: #756d60;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.movie-main {
+    display: flex;
+    gap: 14px;
+}
+
+.poster {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.book-card .notes {
+    font-style: italic;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 8px;
+}
+
+.stats div {
+    background: white;
+    border: 1px solid #ddd6c8;
+    border-radius: 3px;
+    padding: 10px;
+    text-align: center;
+}
+
+.stats strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+    color: #2e2a24;
+}
+
+.stats span {
+    font-size: 12px;
 }

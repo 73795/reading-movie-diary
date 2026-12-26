@@ -4,6 +4,7 @@ import io.micronaut.core.annotation.Nullable;
 import io.micronaut.data.annotation.*;
 import io.micronaut.serde.annotation.Serdeable;
 import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -40,6 +41,28 @@ public class Movie {
     @Min(1)
     @Max(10)
     private Integer rating;
+
+    @Nullable
+    @Size(max = 1000)
+    @Pattern(regexp = "https?://.+", message = "Poster must be a web link")
+    private String posterUrl;
+
+    @Nullable
+    @Size(max = 1000)
+    private String notes;
+
+    private boolean favorite;
+
+    @Nullable
+    public String getPosterUrl() { return posterUrl; }
+    public void setPosterUrl(@Nullable String posterUrl) { this.posterUrl = posterUrl; }
+
+    @Nullable
+    public String getNotes() { return notes; }
+    public void setNotes(@Nullable String notes) { this.notes = notes; }
+
+    public boolean isFavorite() { return favorite; }
+    public void setFavorite(boolean favorite) { this.favorite = favorite; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

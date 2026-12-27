@@ -7,9 +7,6 @@ Alina Muradova **73686**
 
 **Live application:** https://reading-movie-diary.onrender.com
 
-- Books: https://reading-movie-diary.onrender.com/index.html
-- Movies: https://reading-movie-diary.onrender.com/movies.html
-
 The application runs on a free hosting plan, so the first request may take about a minute.
 
 **Repository:** https://github.com/73795/reading-movie-diary
@@ -18,7 +15,7 @@ The application runs on a free hosting plan, so the first request may take about
 
 We took a code from our previous Cross-Application REST API Integration assignment project as a base for this project. For this project we created new repository and extended our application with shelves, reading and watching progress, filtering, statistics and a new design
 
-These are the links to our **previous Cross-Application REST API Integration assignment project** which we used as our base
+The links below  are to our **previous Cross-Application REST API Integration assignment project repositories** which we used as our base
 - (https://github.com/73795/book-tracker)
 - (https://github.com/alinkamalinka73686/movie-tracker)
 

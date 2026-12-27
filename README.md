@@ -1,22 +1,30 @@
-# Reading Diary
+# Reading & Movie Diary
 
-A web application for keeping track of books and movies. Semester project for Team Project IT, built by a team of two.
+A web application for keeping track of books and movies. Semester project for Team Project IT built by a team of two.
 
-**Live application:** https://reading-diary-0ger.onrender.com
+**Live application:** https://reading-movie-diary.onrender.com
 
-- Books: https://reading-diary-0ger.onrender.com/index.html
-- Movies: https://reading-diary-0ger.onrender.com/movies.html
+- Books: https://reading-movie-diary.onrender.com/index.html
+- Movies: https://reading-movie-diary.onrender.com/movies.html
 
 The application runs on a free hosting plan, so the first request may take about a minute.
 
-**Repository:** https://github.com/73795/reading-diary
+**Repository:** https://github.com/73795/reading-movie-diary
+
+## Reused code
+
+We took a code from our previous Cross-Application REST API Integration assignment project as a base for this project. For this project we created new repository and extended our application with shelves, reading and watching progress, filtering, statistics and a new design
+
+These are the links to our repositories which we used as our base:
+- (https://github.com/73795/book-tracker)
+- (https://github.com/alinkamalinka73686/movie-tracker)
 
 ## Team and contributions
 
-| Student | ID | Contribution |
-|---|---|---|
-| Banu Asgarova | 73795 | Book management and authors, public book API, reading status and rating, shelves, reading progress, book search and filters, shelf statistics, book tests, initial Dockerfile and documentation |
-| Alina | 73686 | Movie CRUD (REST API and web page), movie validation, movie search, rating, filters, sorting and statistics, movie tests, page design |
+| Student        | ID | Contribution                                                                                                                                                                                                                                       |
+|----------------|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Banu Asgarova  | 73795 | Book management and authors, public book API, reading status and rating, shelves, reading progress, book search and filters, shelf statistics, adding genres, book tests, shared design for books and movies, initial Dockerfile and documentation |
+| Alina Muradova | 73686 | Movie CRUD (REST API and web page), movie validation, movie search, rating, filters, sorting and statistics, posters, notes and favorites, movie tests                                                                                                        |
 
 Work was done on separate branches and merged into `main` through Pull Requests.
 
@@ -25,16 +33,23 @@ Work was done on separate branches and merged into `main` through Pull Requests.
 **Books**
 - Add, edit, delete and search books; add authors
 - Reading status (planned, in progress, completed) and rating from 1 to 10
-- REST API for shelves, reading progress, filtering and shelf statistics
+- Shelves: create, delete and assign books to them
+- Reading progress by pages, with validation of page numbers
+- Add new genres
+- Filter by status and shelf, case-insensitive search by title
+- Statistics per shelf, calculated with SQL (`JOIN`, `GROUP BY`)
 
 **Movies**
 - Add, edit and delete movies
 - Watched flag and rating from 1 to 10
-- Search by title, filter by watched status, sort by rating or year, statistics
+- Poster image (by link), personal notes and favorites
+- Search by title, filter by watched status
+- Sort by rating or year
+- Statistics
 
 ## Technologies
 
-Java 21, Micronaut, PostgreSQL, Flyway, HTML, CSS, JavaScript, Gradle, Docker, Render.
+Java 21, Micronaut, PostgreSQL, Flyway, HTML, CSS, JavaScript, Gradle, Docker, Render, Neon (hosted PostgreSQL).
 
 ## Architecture
 
@@ -66,7 +81,7 @@ flowchart LR
 | GET | `/books/filter?title=&status=&shelfId=` | Filter books |
 | GET | `/api/books` | Books with author and genre names |
 | GET, POST | `/authors` | List or create authors |
-| GET | `/categories` | List categories |
+| GET, POST | `/categories` | List or create genres |
 | GET, POST | `/shelves` | List or create shelves |
 | DELETE | `/shelves/{id}` | Delete a shelf |
 | GET | `/stats/shelves` | Statistics per shelf |
@@ -80,12 +95,14 @@ POST /api/movies
 Content-Type: application/json
 
 {
-  "title": "One Day",
-  "director": "Lone Scherfig",
-  "year": 2011,
-  "genre": "Romantic drama",
+  "title": "Divergent",
+  "director": "Neil Burger",
+  "year": 2014,
+  "genre": "Sci-Fi",
   "watched": true,
-  "rating": 8
+  "rating": 10,
+  "notes": "Watched twice",
+  "favorite": true
 }
 ```
 
@@ -100,8 +117,8 @@ Content-Type: application/json
 {
   "title": "Quo Vadis",
   "publicationYear": 1896,
-  "authorId": 1,
-  "categoryId": 1,
+  "authorId": 9,
+  "categoryId": 12,
   "status": "COMPLETED",
   "rating": 10
 }
@@ -115,8 +132,8 @@ Requirements: Java 21 and PostgreSQL.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/73795/reading-diary.git
-   cd reading-diary
+   git clone https://github.com/73795/reading-movie-diary.git
+   cd reading-movie-diary
    ```
 2. Create a PostgreSQL database named `readingdiary`.
 3. Set the database password and start the application (PowerShell):
@@ -139,3 +156,15 @@ Tests use the settings in `src/test/resources/application-test.properties`:
 ```powershell
 .\gradlew.bat test
 ```
+
+## Screenshots
+
+### Books
+
+![Books page](screenshots/books1.png)
+![Books page](screenshots/books2.png)
+
+
+### Movies
+
+![Movies page](screenshots/movies.png) 

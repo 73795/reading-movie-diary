@@ -11,14 +11,6 @@ The application runs on a free hosting plan, so the first request may take about
 
 **Repository:** https://github.com/73795/reading-movie-diary
 
-## Reused code
-
-We took a code from our previous Cross-Application REST API Integration assignment project as a base for this project. For this project we created new repository and extended our application with shelves, reading and watching progress, filtering, statistics and a new design
-
-The links below  are to our **previous Cross-Application REST API Integration assignment project repositories** which we used as our base
-- (https://github.com/73795/book-tracker)
-- (https://github.com/alinkamalinka73686/movie-tracker)
-
 ## Team and contributions
 
 | Student        | ID | Contribution                                                                                                                                                                                                                                       |
@@ -168,3 +160,12 @@ Tests use the settings in `src/test/resources/application-test.properties`:
 ### Movies
 
 ![Movies page](screenshots/movies.png) 
+
+
+## Reused code
+
+We took a code from our previous Cross-Application REST API Integration assignment project as a base for this project. For this project we created new repository and extended our application with shelves, reading and watching progress, filtering, statistics and a new design
+
+The links below  are to our **previous Cross-Application REST API Integration assignment project repositories** which we used as our base for this project
+- (https://github.com/73795/book-tracker)
+- (https://github.com/alinkamalinka73686/movie-tracker)

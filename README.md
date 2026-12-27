@@ -1,6 +1,9 @@
 # Reading & Movie Diary
 
-A web application for keeping track of books and movies. Semester project for Team Project IT built by a team of two.
+A web application for keeping track of books and movies. Semester project for Team Project IT built by a team of two:
+
+Banu Asgarova **73795**
+Alina Muradova **73686**
 
 **Live application:** https://reading-movie-diary.onrender.com
 
@@ -15,7 +18,7 @@ The application runs on a free hosting plan, so the first request may take about
 
 We took a code from our previous Cross-Application REST API Integration assignment project as a base for this project. For this project we created new repository and extended our application with shelves, reading and watching progress, filtering, statistics and a new design
 
-These are the links to our repositories which we used as our base:
+These are the links to our **previous Cross-Application REST API Integration assignment project** which we used as our base
 - (https://github.com/73795/book-tracker)
 - (https://github.com/alinkamalinka73686/movie-tracker)
 
